@@ -1,6 +1,4 @@
-# Tutorial
-
-WeatherLib is a library for the Deltarune fan-game engine Kristal that adds the usage of different types of weather to your mod.
+This section describes things that are packaged straight out of the library.
 
 ## Types of Weather
 
@@ -30,7 +28,7 @@ All functions pertaining to the weather are located in `Game.stage`. Functions t
 >
 > `persist` is a boolean where if true, the weather will carry between rooms. False by default.
 >
-> `sfx` is a boolean where if true, any weather will sound effects (e.g., rain, thunder) will play said effects. True by default.
+> `sfx` is a boolean where if true, any weather with sound effects (e.g., rain, thunder) will play said effects. True by default.
 >
 > `parent` is what the individual particles are added to. By default, it uses `getWeatherParent()` which returns either Game.battle or Game.world 
 > depending on availability.
