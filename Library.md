@@ -41,3 +41,21 @@ All functions pertaining to the weather are located in `Game.stage`. Functions t
 > `type` is a string. If `type` is nil, then the function will return true if _any_ type of weather is active, and false if there is no active 
 > weather. If `type` is a string, and said string is a valid weather type, then the function will return true if that weather is currently active and 
 > false if not.
+
+## Usage
+
+`Game.stage:setWeather(...)` can be called from virtually anywhere. Some recommendations, however, would be:
+* `Map:init()` in a `map.lua` file. This is especially useful for map-specific weather (just be sure that `persist` is set to false!).
+* During a cutscene, in cases where weather changes on-screen.
+* During battle! The WeatherLib works in both World and Battle situations, and in both Light and Dark worlds.
+
+An important thing to take note of is the weather **indoors**. Although it's not a visual thing, you can still hear the rain pattering on the roof for example.
+To mimic this effect, the Weatherlib checks if a map has an `inside` boolean property. This can either be set through Tiled's map properties:
+![image](https://github.com/MrFukuo/WeatherLib/assets/129907553/2ac8cf6b-9b38-4144-a7b0-b4cfc8cedcf9)
+or `Map:init()` in a `map.lua` file.
+
+Additionally, intensity in weather affects multiple factors. These factors are:
+* The frequency,
+* the amount,
+* and the speed.
+There is a limit to how high these factors will go, however.
