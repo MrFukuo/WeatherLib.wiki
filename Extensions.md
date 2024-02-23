@@ -34,6 +34,8 @@ These variables correspond with;
 * `self.multiplier`,
 * and `self.haveoverlay`.
 
+`self.thres` is a range of values that is the frequency of weather. For example, "every `math.random(thres[1], thres[2])` ___ will happen.", ___ being `onThreshold()` which will be mentioned after this.
+
 As for the `super.init()` line, `self.id` is not important for the topic, and `ExampleOverlay(self)` will be touched on later.
 
 ```lua
@@ -43,8 +45,7 @@ function FlippedRain:init(sfx, child, intensity, overlay)
 
     super.init(self, self.id, sfx, child, intensity, overlay, ExampleOverlay(self))
 
-    self.timer = 0
-    self.thres = {0, 0}
+    self.thres = {1, 6}
     if self.sfx then self.weathersounds:play("light_rain", 2, 1) end
     
 end
