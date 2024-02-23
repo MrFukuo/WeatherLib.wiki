@@ -2,22 +2,55 @@ This section describes things that can be added on as extensions to the WeatherL
 
 ## Custom Weather
 
-Although the library is packaged with 7 different types of weather, it is possible to create your own custom weather types through `CustomWeatherHandler`s.
+Although the library is packaged with 7 different types of weather, it is possible to create your own custom weather types. For this example, we'll be re-creating `rain` (specifically the rain showcased in the Deltarune 9/2022 Status Update).
 
--- CUSTOM WEATHER TUTORIAL
+1) First and foremost, you'll want to edit the `lib.json` file to extend the list of possible weathers. the "config" table would look something like this:
+```lua
+    "config": {
+        "extraWeathers": [
+            "example"
+        ]
+    }
+```
 
+2) Next, create a lua file in `scripts/objects/weather`. The file path is an important part of the process, so make sure it's accurate.
+An example is shown below.
 
 ```lua
-local FlippedRain, super = Class("CustomWeatherHandler", "flipped_rain") -- the id ("flipped-rain") MUST be the type of weather defined in lib.json!
+local Example, super = Class("CustomWeatherHandler", "example") -- the id ("example") MUST be the type of weather defined in lib.json!
+
+return Example
+```
+
+3) Initialize the handler. This is explained in more depth in the [Library](https://github.com/MrFukuo/WeatherLib/wiki/Library) section, however;
+* `sfx` is a boolean,
+* `child` is (most commonly) `Game.world` or `Game.battle`,
+* `intensity` is a number,
+* and `overlay` is a boolean.
+
+These variables correspond with;
+* `self.sfx`,
+* `self.addto`,
+* `self.multiplier`,
+* and `self.haveoverlay`.
+
+As for the `super.init()` line, `self.id` is not important for the topic, and `ExampleOverlay(self)` will be touched on later.
+
+```lua
+local Example, super = Class("CustomWeatherHandler", "example") -- the id ("example") MUST be the type of weather defined in lib.json!
 
 function FlippedRain:init(sfx, child, intensity, overlay)
 
-    super.init(self, self.id, sfx, child, intensity, overlay, FlippedRainOverlay(self))
-    -- INITIAL STUFF
+    super.init(self, self.id, sfx, child, intensity, overlay, ExampleOverlay(self))
 
+    self.timer = 0
+    self.thres = {0, 0}
     if self.sfx then self.weathersounds:play("light_rain", 2, 1) end
     
 end
+
+return Example
+```
 
 function FlippedRain:onThreshold()
 
@@ -56,12 +89,6 @@ function FlippedRain:addOverlay()
     table.insert(Game.stage.overlay, {self, overlay})
     return overlay
 end
-
-return FlippedRain
-```
-
-Additionally, "none" is the lack of weather and "clear" is the lack of an overlay.
-(pssst try "cd" for a surprise)
 
 ## Basic Functions
 
