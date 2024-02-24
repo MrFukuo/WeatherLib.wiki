@@ -76,18 +76,10 @@ function Example:onThreshold()
             local y = math.random(0, 40)
             local worldx, worldy = self:getRelativePos(x, 0 - y, self.addto)
             local piece = ExamplePiece("world/example", number, worldx - SCREEN_WIDTH/2, worldy, speedmult * 20, self)
-            if self:getExamplePieces() < 45 then self.addto:addChild(piece) end -- example specific function, controls how many pieces can be on the screen at once
+            if self:getPieceAmount(piece) <= 45 then self:addPiece(piece) end
 
         end
     end
-end
-
-function FlippedRain:getRainPieces() -- flipped_rain specific function
-    local number = 0
-    for i, child in ipairs(self.addto.children) do
-        if child:includes(FlippedRainPiece) then number = number + 1 end
-    end
-    return number
 end
 ```
 Great! You've set up your custom Handler. That's only a third of the way, though.
