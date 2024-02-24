@@ -1,4 +1,4 @@
-This section describes things that can be added on as extensions to the WeatherLib
+This section describes things that can be added on as extensions to the "WeatherLib".
 
 ## Custom Weather Handler
 
