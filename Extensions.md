@@ -190,6 +190,10 @@ function ExamplePiece:handleMovement()
         if self.alpha < 0.5 then self:remove() end
     end
 end
+
+function FlippedRainPiece:onOffscreen()
+    self:remove()
+end
 ```
 
-Okay
+Okay thats it thats all you  get figure the rest out yourself. #:<
