@@ -13,6 +13,8 @@ Although the library is packaged with 7 different types of weather, it is possib
     }
 ```
 
+***
+
 2) Next, create a lua file in `scripts/objects/weather`. The file path is an important part of the process, so make sure it's accurate.
 An example is shown below.
 
@@ -21,6 +23,8 @@ local Example, super = Class("CustomWeatherHandler", "example") -- the id ("exam
 
 return Example
 ```
+
+***
 
 3) Initialize the handler. This is explained in more depth in the [Library](https://github.com/MrFukuo/WeatherLib/wiki/Library) section, however;
 * `sfx` is a boolean,
@@ -52,6 +56,8 @@ end
 
 return Example
 ```
+
+***
 
 4) Finally, now that the custom handler is initialized, we need to tell it to actually _do_ something. This will be done through `onThreshold()`, which runs every time `self.timer` is reduced to 0 (self.timer is that `math.random(thres[1], thres[2])` thing from before!).
 
@@ -123,6 +129,8 @@ end
 
 return Example
 ```
+
+***
 
 Great! You've set up your custom Handler. That's only a third of the way, though.
 
