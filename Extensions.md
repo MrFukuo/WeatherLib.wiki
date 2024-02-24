@@ -1,4 +1,4 @@
-This section describes things that can be added on as extensions to the "WeatherLib".
+This section describes things that can be added on as extensions to the WeatherLib.
 
 ## Custom Weather Handler
 
@@ -53,7 +53,7 @@ end
 return Example
 ```
 
-4) Finally, now that the custom handler is initialized, we need to tell it to actually _do_ something. This will be done through `onThreshold()`, which runs every time `self.timer` is reduced to 0 (self.timer is that `math.random(thres[1], thres[2])` thing from before!).
+**4)** Finally, now that the custom handler is initialized, we need to tell it to actually _do_ something. This will be done through `onThreshold()`, which runs every time `self.timer` is reduced to 0 (self.timer is that `math.random(thres[1], thres[2])` thing from before!).
 
 All the code below does is add `ExamplePiece`s (see Custom Pieces section) at 6 (basically) evenly spaced points above the screen, to ensure a wide spread of rain. This process is repeated as many times as what your `intensity` is  set to.
 
