@@ -81,7 +81,7 @@ function Example:onThreshold()
             local x = math.random(SCREEN_WIDTH * a, SCREEN_WIDTH * b)
             local y = math.random(0, 40)
             local worldx, worldy = self:getRelativePos(x, 0 - y, self.addto)
-            local piece = ExamplePiece("world/example", number, worldx - SCREEN_WIDTH/2, worldy, speedmult * 20, self)
+            local piece = ExamplePiece("world/example", number, worldx, worldy, speedmult * 20, self)
             if self:getPieceAmount(piece) <= 45 then self:addPiece(piece) end
 
         end
@@ -121,7 +121,7 @@ function Example:onThreshold()
             local x = math.random(SCREEN_WIDTH * a, SCREEN_WIDTH * b)
             local y = math.random(0, 40)
             local worldx, worldy = self:getRelativePos(x, 0 - y, self.addto)
-            local piece = ExamplePiece("world/example", number, worldx - SCREEN_WIDTH/2, worldy, speedmult * 20, self)
+            local piece = ExamplePiece("world/example", number, worldx, worldy, speedmult * 20, self)
             if self:getPieceAmount(piece) < 45 then self:addPiece(piece) end
         end
     end
