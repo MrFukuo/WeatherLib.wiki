@@ -53,7 +53,7 @@ end
 return Example
 ```
 
-**4)** Finally, now that the custom handler is initialized, we need to tell it to actually _do_ something. This will be done through `onThreshold()`, which runs every time `self.timer` is reduced to 0 (self.timer is that `math.random(thres[1], thres[2])` thing from before!).
+4) Finally, now that the custom handler is initialized, we need to tell it to actually _do_ something. This will be done through `onThreshold()`, which runs every time `self.timer` is reduced to 0 (self.timer is that `math.random(thres[1], thres[2])` thing from before!).
 
 All the code below does is add `ExamplePiece`s (see Custom Pieces section) at 6 (basically) evenly spaced points above the screen, to ensure a wide spread of rain. This process is repeated as many times as what your `intensity` is  set to.
 
@@ -82,6 +82,48 @@ function Example:onThreshold()
     end
 end
 ```
+
+After all is said and done, your file should look something like this:
+
+```lua
+
+local Example, super = Class("CustomWeatherHandler", "example") -- the id ("example") MUST be the type of weather defined in lib.json!
+
+function Example:init(sfx, parent, intensity, overlay)
+
+    super.init(self, self.id, sfx, parent, intensity, overlay, FlippedRainOverlay(self))
+    -- INITIAL STUFF
+
+    if self.sfx then self.weathersounds:play("light_rain", 2, 1) end
+    
+end
+
+function Example:onThreshold()
+
+    local amount = self.intensity
+
+    local speedmult = self.intensity
+
+    for _ = amount, 1, -1 do
+
+        for i = 6, 1, -1 do
+
+            local a = 0.25 * (i - 1)
+            local b = 0.25 * i
+
+            local number = Utils.pick({"three", "five", "six", "nine", "nine_alt"})
+            local x = math.random(SCREEN_WIDTH * a, SCREEN_WIDTH * b)
+            local y = math.random(0, 40)
+            local worldx, worldy = self:getRelativePos(x, 0 - y, self.addto)
+            local rain = FlippedRainPiece("world/flippedrain", number, worldx - SCREEN_WIDTH/2, worldy, speedmult * 20, self)
+            if self:getPieceAmount(rain) < 45 then self:addPiece(rain) end -- controls how many pieces can be on the screen at once
+        end
+    end
+end
+
+return Example
+```
+
 Great! You've set up your custom Handler. That's only a third of the way, though.
 
 ## Custom Weather Pieces
