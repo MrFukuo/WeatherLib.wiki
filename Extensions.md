@@ -61,7 +61,7 @@ return Example
 
 4) Finally, now that the custom handler is initialized, we need to tell it to actually _do_ something. This will be done through `onThreshold()`, which runs every time `self.timer`, which is decreased by 1 every frame, is reduced to 0 (self.timer is that `math.random(thres[1], thres[2])` thing from before!).
 
-All the code below does is add `ExamplePiece`s (see [Custom Weather Pieces](https://github.com/MrFukuo/WeatherLib/wiki/Extensions#custom-weather-pieces) section) at 6 (basically) evenly spaced points above the screen, to ensure a wide spread of rain. This process is repeated as many times as what your `intensity` is  set to.
+All the code below does is pick a sprite, then add `ExamplePiece`s (see [Custom Weather Pieces](https://github.com/MrFukuo/WeatherLib/wiki/Extensions#custom-weather-pieces) section) at 6 (basically) evenly spaced points above the screen, to ensure a wide spread of rain. This process is repeated as many times as what your `intensity` is  set to.
 
 ```lua
 function Example:onThreshold()
@@ -121,8 +121,8 @@ function Example:onThreshold()
             local x = math.random(SCREEN_WIDTH * a, SCREEN_WIDTH * b)
             local y = math.random(0, 40)
             local worldx, worldy = self:getRelativePos(x, 0 - y, self.addto)
-            local rain = FlippedRainPiece("world/flippedrain", number, worldx - SCREEN_WIDTH/2, worldy, speedmult * 20, self)
-            if self:getPieceAmount(rain) < 45 then self:addPiece(rain) end -- controls how many pieces can be on the screen at once
+            local piece = ExamplePiece("world/example", number, worldx - SCREEN_WIDTH/2, worldy, speedmult * 20, self)
+            if self:getPieceAmount(piece) < 45 then self:addPiece(piece) end
         end
     end
 end
