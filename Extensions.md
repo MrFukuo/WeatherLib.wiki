@@ -98,8 +98,8 @@ local Example, super = Class("CustomWeatherHandler", "example") -- the id ("exam
 function Example:init(sfx, parent, intensity, overlay)
 
     super.init(self, self.id, sfx, parent, intensity, overlay, FlippedRainOverlay(self))
-    -- INITIAL STUFF
 
+    self.thres = {1, 6}
     if self.sfx then self.weathersounds:play("light_rain", 2, 1) end
     
 end
