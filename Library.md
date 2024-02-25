@@ -42,6 +42,9 @@ All functions pertaining to the weather are located in `Game.stage`. Functions t
 > weather. If `type` is a string, and said string is a valid weather type, then the function will return true if that weather is currently active and 
 > false if not.
 
+* `getWeathers(item)`: Returns `item`s of all weather currently in effect.
+`item` can currently be either `object` (returns the WeatherHandler object) or `type` (returns a string of the weather type).
+
 ## Usage
 
 `Game.stage:setWeather(...)` can be called from virtually anywhere. Some recommendations, however, would be:
