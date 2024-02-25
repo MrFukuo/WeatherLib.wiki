@@ -20,7 +20,7 @@ Additionally, "none" is the lack of weather and "clear" is the lack of an overla
 
 All functions pertaining to the weather are located in `Game.stage`. Functions to know are the following:
 
-`setWeather(types, persist, sfx, parent)`: Sets the weather.
+* `setWeather(types, persist, sfx, parent)`: Sets the weather.
 
 > `types` is either a string (`"rain"`), a table (`{"rain"}` or `{"rain", 1}`), a table of strings (`{"rain", "snow"}`) or a table of tables 
 > (`{{"rain", 1}, {"snow", 2}}`). The numbers in the examples set the intensity of the weather. if `types` is nil or some variation of `"none"`, then 
@@ -33,11 +33,11 @@ All functions pertaining to the weather are located in `Game.stage`. Functions t
 > `parent` is what the individual particles are added to. By default, it uses `getWeatherParent()` which returns either Game.battle or Game.world 
 > depending on availability.
 
-`resetWeather()` removes any weather currently in effect.
+* `resetWeather()` removes any weather currently in effect.
 
-`keepWeather(keep)`: `keep` is a boolean true by default. If `keep` is false, then any weather will not carry over between rooms.
+* `keepWeather(keep)`: `keep` is a boolean true by default. If `keep` is false, then any weather will not carry over between rooms.
 
-`hasWeather(type)`: Checks if `type` is a current weather.
+* `hasWeather(type)`: Checks if `type` is a current weather.
 > `type` is a string. If `type` is nil, then the function will return true if _any_ type of weather is active, and false if there is no active 
 > weather. If `type` is a string, and said string is a valid weather type, then the function will return true if that weather is currently active and 
 > false if not.
