@@ -55,7 +55,7 @@ All functions pertaining to the weather are located in `Game.stage`. Functions t
 An important thing to take note of is the weather **indoors**. Although it's not a visual thing, there are still things to take note of. For example, you can still hear the rain pattering on the roof when it's raining.
 To mimic this effect, the Weatherlib checks if a map has an `inside` boolean property. This can either be set through Tiled's map properties:
 ![image](https://github.com/MrFukuo/WeatherLib/assets/129907553/2ac8cf6b-9b38-4144-a7b0-b4cfc8cedcf9)
-or `Map:init()` in a `map.lua` file (`self.inside`).
+or `Map:init()` in a `map.lua` file (`self.inside = true`).
 
 Additionally, intensity in weather affects multiple factors. These factors are:
 * The frequency,
